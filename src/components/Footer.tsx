@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import { PORTFOLIO_CONFIG } from "@/data/portfolio";
 import { LinkedInIcon, TechIcon } from "@/components/ui/TechIcons";
 import { useToast } from "@/components/ui/ToastProvider";
@@ -39,6 +39,15 @@ export function Footer() {
         </div>
 
         <div className="flex items-center gap-2.5">
+          <a
+            href={`mailto:${PORTFOLIO_CONFIG.links.email}`}
+            aria-label={`Email ${PORTFOLIO_CONFIG.links.email}`}
+            title={PORTFOLIO_CONFIG.links.email}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-[#0D111B] text-[#9CA3AF] transition-colors hover:border-[#3B82F6]/40 hover:text-white"
+          >
+            <Mail className="h-4 w-4" />
+          </a>
+
           <button
             type="button"
             onClick={() => handleSocialClick("GitHub", PORTFOLIO_CONFIG.links.github)}

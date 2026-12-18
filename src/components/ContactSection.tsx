@@ -16,22 +16,24 @@ export function ContactSection() {
   const { showToast } = useToast();
 
   const configuredEmail = PORTFOLIO_CONFIG.links.email;
-  const displayEmail = configuredEmail ?? PORTFOLIO_CONFIG.links.emailPlaceholder;
 
   const handleCopyEmail = async () => {
-    if (!configuredEmail) {
-      showToast(
-        "Email Placeholder",
-        "Set links.email in src/data/portfolio.ts to enable one-click copy for your real email address.",
-        "info"
-      );
-      return;
-    }
-
     try {
-      await navigator.clipboard.writeText(configuredEmail);
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(configuredEmail);
+      } else {
+        const textArea = document.createElement("textarea");
+        textArea.value = configuredEmail;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-9999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
+      }
       setCopied(true);
-      showToast("Email Copied", `${configuredEmail} copied to clipboard.`, "success");
+      showToast("Email copied!", `${configuredEmail} copied to clipboard.`, "success");
       setTimeout(() => setCopied(false), 2200);
     } catch {
       showToast("Copy Failed", "Please copy the email address manually.", "info");
@@ -57,21 +59,12 @@ export function ContactSection() {
       return;
     }
 
-    if (configuredEmail) {
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${senderName.trim()}`);
-      const body = encodeURIComponent(
-        `Name: ${senderName.trim()}\nEmail: ${senderEmail.trim()}\n\n${message.trim()}`
-      );
-      window.location.href = `mailto:${configuredEmail}?subject=${subject}&body=${body}`;
-      showToast("Opening Email Client", "Your message draft is ready to send.", "success");
-      return;
-    }
-
-    showToast(
-      "Contact Endpoint Placeholder",
-      "Configure links.email in src/data/portfolio.ts (or connect a form backend) to deliver messages directly.",
-      "info"
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${senderName.trim()}`);
+    const body = encodeURIComponent(
+      `Name: ${senderName.trim()}\nEmail: ${senderEmail.trim()}\n\n${message.trim()}`
     );
+    window.location.href = `mailto:${configuredEmail}?subject=${subject}&body=${body}`;
+    showToast("Opening Email Client", "Your message draft is ready to send.", "success");
   };
 
   return (
@@ -101,31 +94,38 @@ export function ContactSection() {
             </div>
 
             <div className="space-y-3">
-              {/* Email Placeholder Card with Copy Interaction */}
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0D111B]/85 p-3.5">
-                <div className="flex min-w-0 items-center gap-3">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#3B82F6]/25 bg-[#3B82F6]/10 text-[#60A5FA]">
+              {/* Email Card with Mailto Link and Copy Interaction */}
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0D111B]/85 p-3.5 sm:flex-nowrap">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <a
+                    href={`mailto:${configuredEmail}`}
+                    aria-label={`Send email to ${configuredEmail}`}
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#3B82F6]/25 bg-[#3B82F6]/10 text-[#60A5FA] transition-colors hover:border-[#3B82F6]/50 hover:bg-[#3B82F6]/20"
+                  >
                     <Mail className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0">
+                  </a>
+                  <div className="min-w-0 flex-1">
                     <p className="font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF]">
                       Email
                     </p>
-                    <p className="truncate text-xs font-medium text-white sm:text-sm">
-                      {displayEmail}
-                    </p>
+                    <a
+                      href={`mailto:${configuredEmail}`}
+                      className="block truncate text-xs font-medium text-white underline-offset-4 transition-colors hover:text-[#93C5FD] hover:underline sm:text-sm"
+                    >
+                      {configuredEmail}
+                    </a>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  aria-label="Copy email address"
+                  aria-label={`Copy email address ${configuredEmail}`}
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:border-[#3B82F6]/40 hover:bg-[#3B82F6]/15"
                 >
                   {copied ? (
                     <>
                       <Check className="h-3.5 w-3.5 text-emerald-400" />
-                      <span>Copied</span>
+                      <span>Copied!</span>
                     </>
                   ) : (
                     <>
@@ -227,7 +227,7 @@ export function ContactSection() {
                     type="email"
                     value={senderEmail}
                     onChange={(e) => setSenderEmail(e.target.value)}
-                    placeholder="you@example.com"
+                    placeholder="Enter your email"
                     className="w-full rounded-xl border border-white/[0.08] bg-[#080B12] px-4 py-3 text-sm text-white placeholder-[#6B7280] transition-colors focus:border-[#3B82F6] focus:outline-none"
                   />
                 </div>
@@ -253,9 +253,7 @@ export function ContactSection() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <span className="font-mono text-[11px] text-[#9CA3AF]">
-                {configuredEmail
-                  ? "Opens your configured mail client"
-                  : "Configure links.email in src/data/portfolio.ts"}
+                Opens your email client to {configuredEmail}
               </span>
 
               <button

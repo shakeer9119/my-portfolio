@@ -113,7 +113,7 @@ export function HeroSection() {
                 </a>
 
                 <a
-                  href="#contact"
+                  href={`mailto:${PORTFOLIO_CONFIG.links.email}`}
                   className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08]"
                 >
                   <span>Let&apos;s Connect</span>

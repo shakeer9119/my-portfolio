@@ -85,9 +85,8 @@ export const PORTFOLIO_CONFIG = {
     datesEditableNote: "Academic dates & graduation year editable in src/data/portfolio.ts",
   },
   links: {
-    // Replace null with actual URLs or email when ready
-    email: null as string | null,
-    emailPlaceholder: "your.email@example.com (Placeholder)",
+    email: "shakeer9119@gmail.com",
+    // Replace null with actual URLs when ready
     github: null as string | null,
     githubPlaceholder: "github.com/shaik-shakeer (Placeholder)",
     linkedin: null as string | null,
