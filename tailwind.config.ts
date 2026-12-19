@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,34 +10,37 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: {
-          main: "#080B12",
-          secondary: "#0D111B",
-          card: "#111827",
+        navy: {
+          950: "#070B16",
+          900: "#0B1120",
+          850: "#0F1629",
+          800: "#151E35",
+          700: "#1E2944",
+          600: "#2C3B5C",
         },
-        accent: {
-          primary: "#3B82F6",
-          secondary: "#8B5CF6",
-        },
-        text: {
-          primary: "#FFFFFF",
-          secondary: "#9CA3AF",
-        },
-        border: {
-          subtle: "rgba(255, 255, 255, 0.08)",
+        lavender: {
+          50: "#F4F4FF",
+          100: "#E8EAFE",
+          200: "#D5D8FD",
+          300: "#B4BAFA",
+          400: "#8F96F4",
+          500: "#6366F1",
+          600: "#4F46E5",
+          700: "#4338CA",
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        heading: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
+        sans: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-plus-jakarta)", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "monospace"],
       },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "accent-gradient": "linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%)",
-      },
-      animation: {
-        "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+      boxShadow: {
+        card: "0 1px 2px rgba(15, 23, 42, 0.03), 0 1px 1px rgba(15, 23, 42, 0.02)",
+        "card-hover":
+          "0 6px 20px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04)",
+        "card-dark": "0 1px 2px rgba(0, 0, 0, 0.28)",
+        modal:
+          "0 24px 60px -12px rgba(7, 11, 22, 0.32), 0 4px 16px rgba(7, 11, 22, 0.12)",
       },
     },
   },

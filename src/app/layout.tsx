@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-plus-jakarta",
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-dm-sans",
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
@@ -24,27 +24,29 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shaik Shakeer | AI & ML Student & Frontend Developer",
+  title: "STUDYFLOW – Smart Student Task Planner",
   description:
-    "Personal developer portfolio of Shaik Shakeer — Third-year B.Tech student in Artificial Intelligence and Machine Learning at Annamacharya Institute of Technology and Sciences, passionate about frontend development and modern web technologies.",
-  keywords: [
-    "Shaik Shakeer",
-    "Portfolio",
-    "Frontend Developer",
-    "AI & ML Student",
-    "React.js",
-    "Next.js",
-    "Tailwind CSS",
-    "Annamacharya Institute of Technology and Sciences",
-  ],
-  authors: [{ name: "Shaik Shakeer" }],
+    "A modern, local-first task planner for college students to organize assignments, exams, projects, and daily study schedules with analytics and calendar tracking.",
   openGraph: {
-    title: "Shaik Shakeer | Aspiring AI & ML Engineer & Frontend Developer",
+    title: "STUDYFLOW – Smart Student Task Planner",
     description:
-      "Building Digital Experiences with Code & Creativity. Explore the personal developer portfolio of Shaik Shakeer.",
+      "Organize assignments, exams, projects, and daily study schedules right in your browser.",
     type: "website",
   },
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem("studyflow_theme");
+    if (stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -54,9 +56,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth dark`}
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#080B12] font-sans text-white antialiased selection:bg-[#3B82F6]/30 selection:text-white">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-screen bg-[#F6F7FB] font-sans text-slate-900 antialiased transition-colors duration-200 dark:bg-[#090D18] dark:text-slate-100">
         {children}
       </body>
     </html>
